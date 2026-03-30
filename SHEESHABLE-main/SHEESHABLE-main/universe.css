@@ -1,0 +1,374 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #333333;
+  line-height: 1.6;
+  background-color: #000000;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;  
+    height: 100vh; 
+    z-index: -1;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), #000000), url('image/cb.jpg');
+    background-size: cover;
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+
+.navbar {
+    background-color: #f47e20;
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 999; /* <--- ADD THIS LINE */
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 15%;
+    box-shadow: 1px 4px 16px 1px rgba(0,0,0,0.75);
+}
+
+.logo{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.title{
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.nav-links{
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a{
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s ease-in, text-shadow 0.35s ease-in;
+}
+
+.nav-links a:hover{
+  color: #f59b47;
+  text-shadow: 4px 1px 4px rgba(0,0,0,0.6);
+}
+
+.logo-brand{
+    width: 4rem;
+}
+
+    /* --- HERO SECTION --- */
+.hero {
+  box-shadow: 2px 10px 26px 3px rgba(255,255,255,0.75);
+  color: #ffffff;
+  padding: 6rem 5%;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #f47e20;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+/* Clamp handles font sizing dynamically without media queries */
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem); 
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 900px;
+  margin-bottom: 1.5rem;
+}
+
+
+/* --- MAIN CONTENT FLEX LAYOUT --- */
+.main-container {
+  padding: .5rem 5% 2rem;
+  width: 100%;
+  padding-left: 32rem;
+  padding-right: 32rem;
+  display: flex;
+  flex-wrap: wrap; /* Allows columns to stack when space runs out */
+  gap: 4rem;
+  background-color: #000000;
+    box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.3);
+
+}
+
+/* --- LEFT COLUMN: ARTICLE --- */
+.article-content {
+  flex: 2 1 500px;
+  
+}
+
+.article-lead {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #ffffff;
+  margin-bottom: 3rem;
+  padding-left: 1.5rem;
+  padding-right: 30rem;
+  border-left: 4px solid #f47e20;
+}
+
+.article-content h2 {
+  font-size: 1.8rem;
+  color: #fdfdfd;
+  margin: 2.5rem 0 1rem;
+}
+
+.article-content h3{
+  padding: 15px;
+  color: #f47e20;
+}
+
+.article-content p {
+  font-size: 1.125rem;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.article-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 2rem 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* --- RIGHT COLUMN: SIDEBAR --- */
+/* --- INDIVIDUAL THEORY CONTAINERS (WITH IMAGES) --- */
+
+/* The card container itself */
+/* --- INDIVIDUAL THEORY CONTAINERS (BACKGROUND IMAGE) --- */
+
+.theory-card {
+    width: 27.5rem;
+    position: relative; /* Essential for the gradient overlay */
+    display: flex;
+    align-items: center; 
+    border: 1px solid #333;
+    border-left: 4px solid #f47e20; 
+    border-radius: 8px;
+    padding: 20px; 
+    min-height: 120px; /* Reduced slightly from 150px, but adjust as needed */
+    margin-bottom: 15px; 
+    text-decoration: none; 
+    overflow: hidden; /* Ensures the background image doesn't bleed out of the rounded corners */
+    
+    /* This handles the image sizing */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                box-shadow 0.4s ease;
+}
+
+/* The Gradient Overlay. 
+  This sits between the background image and your text, making the background very dark so the white text is always readable.
+*/
+.theory-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark gradient that fades slightly to the right */
+    background: linear-gradient(90deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 100%);
+    z-index: 1; 
+    transition: background 0.4s ease;
+}
+
+/* Hover effect */
+.theory-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.9), 0 0 15px rgba(244, 126, 32, 0.15); 
+}
+
+/* On hover, make the gradient slightly more transparent to reveal more of the image */
+.theory-card:hover::before {
+    background: linear-gradient(90deg, rgba(36,22,14,0.9) 0%, rgba(10,10,10,0.4) 100%); /* Adds the orange tint */
+}
+
+
+/* --- TEXT & ARROW STYLING --- */
+.theory-content {
+    flex: 1; 
+    z-index: 2; /* Keeps text above the dark gradient */
+    position: relative; 
+}
+
+.theory-content h3 {
+    color: #ffffff;
+    font-size: 1.1rem; /* Slightly larger text */
+    margin: 0 0 6px 0;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8); /* Ensures readability */
+}
+
+.theory-content p {
+    color: #cccccc; /* Brightened the subtext slightly */
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.4;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.arrow-icon {
+    color: #f47e20;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-left: 15px;
+    z-index: 2; /* Keeps arrow above gradient */
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.theory-card:hover .arrow-icon {
+    transform: translateX(8px);
+}
+
+
+/* --- FOOTER --- */
+.site-footer {
+    box-shadow: 1px -6px 28px 0px rgba(255,241,241,0.75);
+    background-color: #1b1b1b; 
+    color: #ffffff;
+    padding: 60px 0 30px 0;
+    font-family: Arial, sans-serif;
+    border-top: 1px solid #ffffff;
+    min-width: 1000px;
+}
+
+.footer-container {
+    width: 1000px;
+    margin: 0 auto;
+    display: flex; 
+    justify-content: space-between;
+}
+
+.footer-column {
+    width: 220px; 
+}
+
+.footer-title {
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-text {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #f47e20;
+    text-decoration: underline;
+}
+
+.years-grid {
+    list-style: none;
+    padding: 0;
+    display: inline-block;
+}
+
+.years-grid li {
+    display: inline-block;
+    width: 45%;
+    margin-bottom: 10px;
+}
+
+.years-grid a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.tax-box {
+    border-top: 1px solid #f47e20;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.subscribe-form {
+    display: flex;
+    margin-top: 10px;
+}
+
+.subscribe-form input {
+    width: 130px;
+    padding: 8px;
+    border: 1px solid #da6e16;
+    outline: none;
+}
+
+.subscribe-form button {
+    background-color: #f47e20;
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.subscribe-form button:hover {
+    background-color: #803e09;
+}
+
+.footer-bottom {
+    width: 1000px;
+    margin: 40px auto 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #f47e20;
+    text-align: center;
+}
+
+.copyright-text {
+    font-size: 12px;
+    color: #cccccc;
+}
